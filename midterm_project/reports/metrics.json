@@ -1,0 +1,234 @@
+{
+  "generated_at_utc": "2026-11-16T09:24:57.047492+00:00",
+  "data": {
+    "path": "online_shoppers_intention.csv",
+    "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "raw_rows": 12330,
+    "rows_after_cleaning": 12205,
+    "duplicates_removed": 125,
+    "missing_cells": 0,
+    "features": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ],
+    "excluded_features": [
+      "PageValues"
+    ],
+    "target": "Revenue"
+  },
+  "split": {
+    "strategy": "Stratified 60/20/20",
+    "random_state": 42,
+    "train": {
+      "rows": 7323,
+      "positive_rows": 1145,
+      "positive_rate": 0.15635668441895398
+    },
+    "validation": {
+      "rows": 2441,
+      "positive_rows": 381,
+      "positive_rate": 0.1560835723064318
+    },
+    "test": {
+      "rows": 2441,
+      "positive_rows": 382,
+      "positive_rate": 0.15649324047521507
+    }
+  },
+  "cross_validation": {
+    "folds": 3,
+    "shuffle": true,
+    "random_state": 42,
+    "primary_metric": "average_precision",
+    "training_partition_only": true,
+    "parameter_grids": {
+      "logistic_regression": {
+        "model__C": [
+          0.01,
+          0.1,
+          1,
+          10
+        ],
+        "model__class_weight": [
+          null,
+          "balanced"
+        ]
+      },
+      "decision_tree": {
+        "model__max_depth": [
+          3,
+          5,
+          10,
+          null
+        ],
+        "model__min_samples_leaf": [
+          5,
+          20,
+          50
+        ]
+      },
+      "random_forest": {
+        "model__n_estimators": [
+          100,
+          200
+        ],
+        "model__max_depth": [
+          10,
+          null
+        ],
+        "model__min_samples_leaf": [
+          2,
+          10
+        ]
+      }
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "best_params": {
+        "model__C": 0.01,
+        "model__class_weight": "balanced"
+      },
+      "validation_at_0_5": {
+        "average_precision": 0.33058310981931777,
+        "roc_auc": 0.7580816960986673,
+        "threshold": 0.5,
+        "accuracy": 0.6452273658336747,
+        "precision": 0.2752548656163114,
+        "recall": 0.7795275590551181,
+        "f1": 0.40684931506849314,
+        "confusion_matrix": {
+          "true_negative": 1278,
+          "false_positive": 782,
+          "false_negative": 84,
+          "true_positive": 297
+        }
+      },
+      "cv_average_precision": 0.31467071407516695,
+      "cv_roc_auc": 0.7366170277527608,
+      "fit_seconds": 1.6219678370000565
+    },
+    "decision_tree": {
+      "best_params": {
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 50
+      },
+      "validation_at_0_5": {
+        "average_precision": 0.33103220740554007,
+        "roc_auc": 0.7461674693575924,
+        "threshold": 0.5,
+        "accuracy": 0.6816878328553871,
+        "precision": 0.2833698030634573,
+        "recall": 0.6797900262467191,
+        "f1": 0.4,
+        "confusion_matrix": {
+          "true_negative": 1405,
+          "false_positive": 655,
+          "false_negative": 122,
+          "true_positive": 259
+        }
+      },
+      "cv_average_precision": 0.3166804636112281,
+      "cv_roc_auc": 0.7373411082961742,
+      "fit_seconds": 2.3521245439999348
+    },
+    "random_forest": {
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 10,
+        "model__n_estimators": 200
+      },
+      "validation_at_0_5": {
+        "average_precision": 0.37260811623993256,
+        "roc_auc": 0.7763996126697756,
+        "threshold": 0.5,
+        "accuracy": 0.7484637443670626,
+        "precision": 0.324812030075188,
+        "recall": 0.5669291338582677,
+        "f1": 0.4130019120458891,
+        "confusion_matrix": {
+          "true_negative": 1611,
+          "false_positive": 449,
+          "false_negative": 165,
+          "true_positive": 216
+        }
+      },
+      "cv_average_precision": 0.3776042580426815,
+      "cv_roc_auc": 0.7695189328686523,
+      "fit_seconds": 19.16275668200001
+    }
+  },
+  "selection": {
+    "model_name": "random_forest",
+    "criterion": "Highest validation average precision",
+    "threshold": 0.4797320038188009,
+    "threshold_criterion": "Highest validation F1; higher threshold wins exact ties",
+    "refit_on_validation": false
+  },
+  "validation_selected_threshold": {
+    "average_precision": 0.37260811623993256,
+    "roc_auc": 0.7763996126697756,
+    "threshold": 0.4797320038188009,
+    "accuracy": 0.7312576812781647,
+    "precision": 0.3188405797101449,
+    "recall": 0.6351706036745407,
+    "f1": 0.4245614035087719,
+    "confusion_matrix": {
+      "true_negative": 1543,
+      "false_positive": 517,
+      "false_negative": 139,
+      "true_positive": 242
+    }
+  },
+  "test": {
+    "average_precision": 0.36839825074919397,
+    "roc_auc": 0.7803971327513736,
+    "threshold": 0.4797320038188009,
+    "accuracy": 0.7279803359278983,
+    "precision": 0.3201530612244898,
+    "recall": 0.6570680628272252,
+    "f1": 0.4305317324185249,
+    "confusion_matrix": {
+      "true_negative": 1526,
+      "false_positive": 533,
+      "false_negative": 131,
+      "true_positive": 251
+    }
+  },
+  "test_baseline": {
+    "average_precision": 0.15649324047521507,
+    "roc_auc": 0.5,
+    "threshold": 0.5,
+    "accuracy": 0.8435067595247849,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "confusion_matrix": {
+      "true_negative": 2059,
+      "false_positive": 0,
+      "false_negative": 382,
+      "true_positive": 0
+    }
+  },
+  "artifact": "artifacts/model.joblib",
+  "versions": {
+    "python": "3.12.3",
+    "sklearn": "1.6.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  }
+}

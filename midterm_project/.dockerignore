@@ -1,0 +1,17 @@
+.venv
+.tools
+.cache
+.git
+__pycache__
+**/__pycache__
+*.pyc
+.ipynb_checkpoints
+data
+reports
+tests
+scripts
+notebook.ipynb
+requirements-dev.txt
+requirements-lock.txt
+README.md
+test_request.py

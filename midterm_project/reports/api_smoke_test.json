@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-16T09:24:16.599487+00:00",
+  "server": "Waitress",
+  "health": {
+    "status_code": 200,
+    "response": {
+      "model": "random_forest",
+      "status": "ok"
+    }
+  },
+  "predict": {
+    "status_code": 200,
+    "request_file": "examples/session.json",
+    "response": {
+      "model": "random_forest",
+      "purchase_prediction": true,
+      "purchase_probability": 0.5647925078940235,
+      "threshold": 0.4797320038188009
+    }
+  },
+  "invalid_request": {
+    "status_code": 400,
+    "response": {
+      "error": "missing fields: Administrative, Administrative_Duration, BounceRates, Browser, ExitRates, Informational, Informational_Duration, Month, OperatingSystems, ProductRelated, ProductRelated_Duration, Region, SpecialDay, TrafficType, VisitorType, Weekend; unexpected fields: Revenue"
+    }
+  }
+}

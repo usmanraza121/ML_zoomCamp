@@ -1,0 +1,5 @@
+model,cv_average_precision,cv_roc_auc,validation_average_precision,validation_roc_auc,validation_f1_at_0_5,best_params,selected
+random_forest,0.3776042580426815,0.7695189328686523,0.37260811623993256,0.7763996126697756,0.4130019120458891,"{""model__max_depth"": null, ""model__min_samples_leaf"": 10, ""model__n_estimators"": 200}",True
+decision_tree,0.3166804636112281,0.7373411082961742,0.33103220740554007,0.7461674693575924,0.4,"{""model__max_depth"": 5, ""model__min_samples_leaf"": 50}",False
+logistic_regression,0.31467071407516695,0.7366170277527608,0.33058310981931777,0.7580816960986673,0.40684931506849314,"{""model__C"": 0.01, ""model__class_weight"": ""balanced""}",False
+dummy_prior,,,0.1560835723064318,0.5,0.0,{},False

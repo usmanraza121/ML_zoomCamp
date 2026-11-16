@@ -1,0 +1,9 @@
+# Tested together on Python 3.12. Runtime and model training.
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.4.2
+Flask==3.1.1
+waitress==3.0.2
+
